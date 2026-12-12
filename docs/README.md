@@ -8,7 +8,7 @@ Life Cycle (SDLC).
 
 | Document | Status |
 |----------|--------|
-| Software Requirements Specification (SRS) | Drafted |
+| Software Requirements Specification (SRS) — [PDF](./Mi-Equipo-SRS-Public.pdf) · [Markdown](./Mi-Equipo-SRS-Public.md) | Draft v0.1 |
 | System Architecture | Pending |
 | Database Design | Pending |
 | Technology Stack | Pending |
