@@ -98,7 +98,7 @@ infrastructure for Mi Equipo in a controlled development environment.
 
 ### Evidence
 
-![Virtual Machine Configuration](05-virtual-machine-configuration.png)
+![Virtual Machine Configuration](05-virtual-machine-configuration.webp)
 
 ### Security Considerations
 
