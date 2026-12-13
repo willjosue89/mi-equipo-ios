@@ -41,7 +41,7 @@ cc8a95cde20f6ced61a322420de00f10cc3c90ced545daa46cb9c1a117f1d927
 
 ### Evidence
 
-![SHA-256 Integrity Verification](04-ubuntu-server-sha256-verification.webp)
+![SHA-256 Integrity Verification](04-ubuntu-server-sha256-verification.webp.png)
 
 ### Security Relevance
 
