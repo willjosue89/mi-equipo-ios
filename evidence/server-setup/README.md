@@ -506,3 +506,131 @@ system health checks. No failed systemd units were reported.
 **Current Infrastructure Status:** Ubuntu Server deployed and
 initial system validation completed. Security hardening and
 application deployment remain pending.
+---
+
+## Secure Remote Administration (SSH)
+
+### Objective
+
+Establish an encrypted remote administration connection between the
+Ubuntu desktop host and the Ubuntu Server virtual machine while
+limiting network exposure.
+
+### 19. OpenSSH Service Verification
+
+Verified the status of the OpenSSH service and socket.
+
+```bash
+systemctl status ssh.service ssh.socket --no-pager
+```
+
+The SSH socket was active and listening on TCP port 22, allowing
+systemd to start the SSH service on demand.
+
+![OpenSSH Service Verification](19-openssh-service-verification.png)
+
+### 20. NAT Port Forwarding
+
+Configured VirtualBox NAT port forwarding to allow SSH access
+from the host computer.
+
+| Parameter | Configuration |
+|---|---|
+| Protocol | TCP |
+| Host IP | 127.0.0.1 |
+| Host Port | 2222 |
+| Guest IP | Automatic |
+| Guest Port | 22 |
+
+Binding the forwarding rule to localhost restricts access through
+this rule to the host computer.
+
+![SSH NAT Port Forwarding](20-ssh-nat-port-forwarding.png)
+
+### 21. Listening Port Verification
+
+Verified that VirtualBox was listening on the configured host port.
+
+```bash
+sudo ss -tlnp | grep 2222
+```
+
+Confirmed that VirtualBox was listening on 127.0.0.1:2222.
+
+![SSH Port Verification](21-ssh-port-listening-verification.png)
+
+### 22. SSH Host Key Fingerprint
+
+Retrieved the server's ED25519 public key fingerprint directly
+from the virtual machine.
+
+```bash
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+![SSH Host Key Fingerprint](22-ssh-host-key-fingerprint.png)
+
+### 23. SSH Host Identity Verification
+
+Initiated an SSH connection from the host computer.
+
+```bash
+ssh -p 2222 william@127.0.0.1
+```
+
+Compared the SHA-256 fingerprint presented by the SSH client
+against the fingerprint retrieved directly from the server.
+
+Both fingerprints matched, confirming the server's identity
+before establishing trust.
+
+![SSH Host Identity Verification](23-ssh-host-identity-verification.png)
+
+### 24. Successful Remote Login
+
+Successfully authenticated to the Ubuntu Server through an
+encrypted SSH connection using password authentication.
+
+![Successful SSH Login](24-ssh-successful-remote-login.png)
+
+### 25. Remote Session Verification
+
+Verified the authenticated user, server hostname, and SSH
+connection details.
+
+```bash
+whoami
+hostname
+echo $SSH_CONNECTION
+```
+
+| Parameter | Observed Value |
+|---|---|
+| Authenticated User | william |
+| Hostname | mi-equipo-server |
+| Source IP | 10.0.2.2 |
+| Source Port | 40992 (ephemeral) |
+| Destination IP | 10.0.2.15 |
+| Destination Port | 22 |
+
+The connection details demonstrated how VirtualBox NAT
+translated the forwarded SSH connection.
+
+![SSH Remote Session Verification](25-ssh-remote-session-verification.png)
+
+### Security Relevance
+
+- Encrypted remote administration.
+- Restricted network exposure through localhost binding.
+- Cryptographic server identity verification.
+- Protection against server impersonation.
+- Validation of NAT and TCP port forwarding.
+- Verification of authenticated remote sessions.
+
+### Next Steps
+
+- Implement ED25519 key-based user authentication.
+- Disable SSH password authentication after validating key access.
+- Disable direct SSH root login.
+- Configure host-based firewall rules.
+- Establish a recovery snapshot.
