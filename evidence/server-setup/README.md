@@ -634,3 +634,409 @@ translated the forwarded SSH connection.
 - Disable direct SSH root login.
 - Configure host-based firewall rules.
 - Establish a recovery snapshot.
+---
+
+## SSH Key-Based Authentication and Server Hardening
+
+### Objective
+
+Strengthen remote server administration by implementing
+cryptographic authentication, restricting privileged access,
+reducing network exposure, and validating security controls.
+
+### 26. Server Authorization Baseline
+
+Inspected the server's SSH directory before deploying
+authentication keys.
+
+```bash
+ls -la ~/.ssh
+```
+
+Confirmed that the authorized_keys file was empty.
+
+![Server Authorization Baseline](26-ssh-authorized-keys-before-configuration.png)
+
+### 27. Client SSH Directory Inspection
+
+Inspected the client's SSH directory to identify existing
+authentication keys and prevent accidental overwriting.
+
+![Client SSH Directory](27-ssh-client-directory-before-key-generation.png)
+
+### 28. ED25519 Key Generation
+
+Generated a dedicated ED25519 authentication key pair for
+Mi Equipo server administration.
+
+```bash
+ssh-keygen -t ed25519 -a 100 -f ~/.ssh/mi_equipo_ed25519 -C "mi-equipo-admin"
+```
+
+The private key remains on the client workstation.
+
+![ED25519 Key Generation](28-ssh-ed25519-key-generation.png)
+
+### 29. SSH Key Permission Verification
+
+Verified filesystem permissions for both cryptographic keys.
+
+```bash
+ls -l ~/.ssh/mi_equipo*
+```
+
+| File | Permissions |
+|---|---|
+| Private key | 600 |
+| Public key | 644 |
+
+Applied the principle of least privilege to private key storage.
+
+![SSH Key Permissions](29-ssh-key-permissions-verification.png)
+
+### 30. Public Key Deployment
+
+Installed the client's public key on the Ubuntu Server.
+
+```bash
+ssh-copy-id -i ~/.ssh/mi_equipo_ed25519.pub -p 2222 william@127.0.0.1
+```
+
+Successfully added one authorized public key.
+
+![Public Key Deployment](30-ssh-public-key-deployment.png)
+
+### 31. Key-Based Authentication
+
+Established an SSH session using the dedicated ED25519 key.
+
+```bash
+ssh -i ~/.ssh/mi_equipo_ed25519 -o IdentitiesOnly=yes -o PreferredAuthentications=publickey -p 2222 william@127.0.0.1
+```
+
+Public-key authentication succeeded.
+
+![Key-Based Authentication](31-ssh-key-based-authentication.png)
+
+### 32. Authentication Log Analysis
+
+Reviewed SSH authentication events using the systemd journal.
+
+```bash
+sudo journalctl -u ssh --no-pager -n 20
+```
+
+Identified authentication events including:
+
+- Failed password authentication.
+- Successful password authentication.
+- Successful ED25519 public-key authentication.
+- Session establishment.
+- Source IP addresses and ephemeral ports.
+
+![Authentication Log Analysis](32-ssh-authentication-log-verification.png)
+
+---
+
+## SSH Security Hardening
+
+### 33. Security Configuration Baseline
+
+Inspected the effective SSH configuration before implementing
+additional security controls.
+
+| Parameter | Initial configuration |
+|---|---|
+| PermitRootLogin | prohibit-password |
+| PasswordAuthentication | yes |
+| PubkeyAuthentication | yes |
+| KbdInteractiveAuthentication | no |
+| AuthenticationMethods | any |
+
+![SSH Security Baseline](33-ssh-security-baseline.png)
+
+### 34. Configuration Directory Inspection
+
+Identified existing SSH configuration files.
+
+```bash
+ls -la /etc/ssh/sshd_config.d/
+```
+
+Discovered an existing cloud-init configuration file.
+
+![SSH Configuration Directory](34-ssh-configuration-directory-inspection.png)
+
+### 35. Cloud-Init Configuration Review
+
+```bash
+sudo cat /etc/ssh/sshd_config.d/50-cloud-init.conf
+```
+
+Confirmed that password authentication was explicitly enabled.
+
+![Cloud-Init Configuration](35-ssh-cloud-init-password-configuration.png)
+
+### 36. SSH Hardening Implementation
+
+Created a dedicated configuration file to preserve the original
+cloud-init configuration and manage project-specific security settings.
+
+File location:
+
+`/etc/ssh/sshd_config.d/00-mi-equipo-hardening.conf`
+
+```text
+# Mi Equipo - SSH Security Hardening
+
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+KbdInteractiveAuthentication no
+AuthenticationMethods publickey
+```
+
+![SSH Hardening Configuration](36-ssh-hardening-configuration.png)
+
+### 37. Configuration Syntax Validation
+
+Validated the configuration before applying changes.
+
+```bash
+sudo sshd -t && echo "SSH configuration syntax is valid"
+```
+
+**Result:** Validation passed.
+
+![Syntax Validation](37-ssh-configuration-syntax-validation.png)
+
+### 38. Effective Configuration Verification
+
+Verified that the custom configuration took precedence over
+the existing cloud-init settings.
+
+| Security control | Before | After |
+|---|---|---|
+| Direct root login | prohibit-password | no |
+| Password authentication | yes | no |
+| Public-key authentication | yes | yes |
+| Keyboard-interactive authentication | no | no |
+| Authentication methods | any | publickey |
+
+![Effective Configuration](38-ssh-hardening-effective-configuration.png)
+
+### 39. SSH Service Reload
+
+Applied the validated configuration and reviewed service status.
+
+```bash
+sudo systemctl reload ssh
+sudo systemctl status ssh --no-pager
+```
+
+Confirmed successful configuration reload and continued SSH
+availability.
+
+![SSH Service Reload](39-ssh-hardening-service-reload.png)
+
+### 40. Positive Authentication Test
+
+Established a new SSH session using the authorized ED25519 key
+after applying the hardened configuration.
+
+**Expected:** Access granted.
+
+**Actual:** Access granted.
+
+**Test result:** PASS
+
+![Positive Authentication Test](40-ssh-public-key-positive-test.png)
+
+### 41. Negative Authentication Test
+
+Attempted authentication with public-key authentication disabled
+on the client and password authentication requested exclusively.
+
+```bash
+ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password -p 2222 william@127.0.0.1
+```
+
+**Expected:** Access denied.
+
+**Actual:** Permission denied (publickey).
+
+**Test result:** PASS
+
+![Negative Authentication Test](41-ssh-password-negative-test.png)
+
+---
+
+## Host-Based Firewall Implementation
+
+### Objective
+
+Implement a default-deny incoming firewall policy and restrict
+SSH access to the required network source.
+
+### 42. Firewall Baseline
+
+Inspected the initial UFW configuration.
+
+```bash
+sudo ufw status verbose
+```
+
+The firewall was initially inactive.
+
+![Firewall Baseline](42-ufw-firewall-baseline.png)
+
+### 43. Default Security Policies
+
+Configured default firewall policies.
+
+```bash
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+```
+
+| Traffic direction | Default policy |
+|---|---|
+| Incoming | Deny |
+| Outgoing | Allow |
+
+![Default Firewall Policies](43-ufw-default-security-policies.png)
+
+### 44. Restricted SSH Access Rule
+
+Configured an SSH exception using the source address observed
+during previous NAT connection analysis.
+
+```bash
+sudo ufw allow proto tcp from 10.0.2.2 to any port 22
+sudo ufw show added
+```
+
+| Parameter | Value |
+|---|---|
+| Source | 10.0.2.2 |
+| Protocol | TCP |
+| Destination port | 22 |
+| Action | Allow |
+
+The rule restricts SSH traffic to the source address presented
+by VirtualBox NAT.
+
+![Restricted SSH Rule](44-ufw-restricted-ssh-rule.png)
+
+### 45. Firewall Activation and Verification
+
+Activated UFW and verified the resulting configuration.
+
+```bash
+sudo ufw enable
+sudo ufw status verbose
+```
+
+| Security control | Status |
+|---|---|
+| Firewall | Active |
+| Startup persistence | Enabled |
+| Logging | Enabled (Low) |
+| Incoming policy | Deny |
+| Outgoing policy | Allow |
+| SSH exception | 10.0.2.2 TCP/22 |
+
+![Firewall Activation](45-ufw-firewall-enabled-verification.png)
+
+### 46. Post-Firewall Connectivity Test
+
+Established a new authenticated SSH session after firewall
+activation.
+
+Confirmed that the configured NAT forwarding rule, firewall
+exception, and SSH authentication worked together.
+
+**Test result:** PASS
+
+![Post-Firewall SSH Connectivity](46-ssh-connectivity-after-firewall.png)
+
+---
+
+## Recovery and Configuration Management
+
+### 47. Hardened Server Baseline Snapshot
+
+Created a VirtualBox snapshot after completing the initial
+server hardening process.
+
+**Snapshot name:** `01-Hardened-Ubuntu-Server-Baseline`
+
+The snapshot preserves the following configuration:
+
+- Ubuntu Server installation.
+- LUKS2 encrypted root filesystem.
+- Operating system updates.
+- ED25519 SSH authentication.
+- Restricted SSH access.
+- Disabled SSH password authentication.
+- Disabled direct SSH root login.
+- Active UFW firewall.
+- Validated remote administration connectivity.
+
+This snapshot provides a rollback point before backend deployment.
+Independent backups and recovery testing remain future tasks.
+
+![Hardened Server Snapshot](47-hardened-server-baseline-snapshot.png)
+
+---
+
+## Security Controls Summary
+
+| Security control | Implementation status |
+|---|---|
+| Data-at-rest encryption | Verified |
+| Operating system patching | Completed |
+| SSH host identity verification | Verified |
+| Public-key authentication | Verified |
+| Private key permissions | Verified |
+| SSH password authentication | Disabled and tested |
+| Direct SSH root login | Disabled |
+| Authentication log analysis | Completed |
+| Default-deny incoming firewall | Active |
+| Restricted SSH firewall rule | Configured |
+| Post-firewall connectivity | Verified |
+| Recovery snapshot | Created |
+
+## Cybersecurity Principles Applied
+
+- Defense in depth
+- Principle of least privilege
+- Attack surface reduction
+- Cryptographic authentication
+- Secure configuration management
+- Network access control
+- Security auditing
+- Positive and negative security testing
+- Recovery planning
+
+## Technical Skills Demonstrated
+
+- Linux system administration
+- OpenSSH configuration
+- Asymmetric cryptography
+- SSH key management
+- TCP/IP networking
+- NAT and port forwarding
+- UFW firewall administration
+- Systemd service management
+- Log analysis and troubleshooting
+- Virtualization and snapshot management
+
+## Next Steps
+
+- Design the backend infrastructure.
+- Deploy the application runtime.
+- Configure PostgreSQL.
+- Implement application authentication and authorization.
+- Develop secure REST API endpoints.
+- Implement encrypted communications and backup procedures.
