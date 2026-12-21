@@ -1,609 +1,631 @@
 # ⚽ Mi Equipo — iOS Soccer Team Financial Management
 
-![Status](https://img.shields.io/badge/Status-In_Development-blue)
-![Platform](https://img.shields.io/badge/Platform-iOS-black)
-![Server](https://img.shields.io/badge/Server-Ubuntu-orange)
-![Infrastructure](https://img.shields.io/badge/Infrastructure-Docker-2496ED)
-![Security](https://img.shields.io/badge/Focus-Cybersecurity-green)
+![Status](https://img.shields.io/badge/Status-In%20Development-blue)
+![Platform](https://img.shields.io/badge/Platform-iOS-black?logo=apple)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-Server-E95420?logo=ubuntu&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)
+![Security](https://img.shields.io/badge/Focus-Cybersecurity-228B22)
+![Documentation](https://img.shields.io/badge/Documentation-SDLC-purple)
 
 ## Project Overview
 
-Mi Equipo is an iOS application project designed to help soccer coaches
-manage multiple teams, track player payments, monitor expenses and
-maintain accurate financial records.
+Mi Equipo is an iOS application under development designed to help soccer coaches manage multiple teams, organize player information, track financial obligations, record payments, monitor expenses and maintain accurate financial records.
 
-The application is intended primarily for Spanish-speaking soccer
-coaches operating in Mexico, with support for Mexican pesos (MXN)
-and regional payment methods.
+The application is intended primarily for Spanish-speaking soccer coaches operating in Mexico, with planned support for Mexican pesos (MXN), regional payment methods and electronic payment confirmations.
 
-This project documents the Software Development Life Cycle (SDLC),
-including requirements gathering, infrastructure deployment,
-system architecture, database design, application development,
-security testing and deployment.
+I am developing this project to address a real-world financial management problem while gaining practical experience in Linux system administration, networking, virtualization, containerization, relational database development, cybersecurity and software engineering.
 
-I am developing this project to gain practical experience in
-software development, Linux system administration, networking,
-containerization and cybersecurity while addressing a real-world
-financial management problem.
+This repository documents the Software Development Life Cycle (SDLC), beginning with requirements gathering and infrastructure deployment and progressing through database engineering, security implementation, application development, testing and deployment.
+
+> **Current development phase:** Database security, authorization infrastructure and backend preparation.
 
 ---
 
-## Current Project Status
+## Project Navigation
 
-**Active Development — Infrastructure Foundation Completed**
+- [Project Objectives](#project-objectives)
+- [Development Progress](#development-progress)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Database Architecture](#database-architecture)
+- [Cybersecurity and Access Control](#cybersecurity-and-access-control)
+- [Financial Management Architecture](#financial-management-architecture)
+- [Technical Documentation and Evidence](#technical-documentation-and-evidence)
+- [Security and Functional Testing](#security-and-functional-testing)
+- [Development Roadmap](#development-roadmap)
+- [Technical Skills Demonstrated](#technical-skills-demonstrated)
+- [Lessons Learned](#lessons-learned)
+- [Author](#author)
 
-The Ubuntu Server laboratory environment has been deployed,
-hardened and prepared for containerized application services.
+---
 
-Docker installation, service validation, network segmentation,
-DNS resolution and controlled connectivity testing have been
-completed and documented.
+## Project Objectives
 
-The next milestone is PostgreSQL database deployment and
-secure database configuration.
+- Develop an iOS application for soccer team financial management.
+- Support coaches managing multiple teams.
+- Maintain centralized player and membership records.
+- Track outstanding fees, payments and financial balances.
+- Support partial payments and payment reconciliation.
+- Generate electronic payment receipts.
+- Protect personal and financial information.
+- Implement authentication and authorization controls.
+- Establish secure and reproducible server infrastructure.
+- Implement encrypted backup and recovery capabilities.
+- Document implementation, troubleshooting and security testing throughout development.
 
-| Milestone | Status |
+---
+
+## Development Progress
+
+| Development Phase | Status |
 |---|---|
-| Requirements Gathering | ✅ Completed |
-| Software Requirements Specification | 📝 Drafted |
-| Ubuntu Server Deployment | ✅ Completed |
-| Disk Encryption | ✅ Completed |
-| SSH Hardening | ✅ Completed |
-| Firewall Configuration | ✅ Completed |
-| Docker Installation | ✅ Completed |
-| Server Patch Management | ✅ Completed |
-| Container Networking | ✅ Completed |
-| Network Segmentation Testing | ✅ Completed |
-| Infrastructure Recovery Snapshots | ✅ Completed |
-| PostgreSQL Deployment | ⏳ Next |
-| Database Design | ⬜ Planned |
-| Backend API Development | ⬜ Planned |
-| iOS Application Development | ⬜ Planned |
-| Payment Integration | ⬜ Planned |
-| Application Security Testing | ⬜ Planned |
-| Production Deployment | ⬜ Planned |
+| Software Requirements Specification | ✅ Documented |
+| Application Requirements Analysis | ✅ Documented |
+| Virtualized Server Infrastructure | ✅ Implemented |
+| Ubuntu Server Deployment | ✅ Implemented |
+| SSH Configuration and Hardening | ✅ Implemented |
+| Firewall Configuration | ✅ Implemented |
+| Docker Installation | ✅ Implemented |
+| Docker Network Segmentation | ✅ Implemented |
+| PostgreSQL Deployment | ✅ Implemented |
+| Database Roles and Permissions | ✅ Implemented |
+| Relational Database Architecture | ✅ Implemented |
+| Database Payment Allocation Logic | ✅ Implemented and Tested |
+| Automated Database Auditing | ✅ Implemented and Tested |
+| Timestamp Automation | ✅ Implemented and Tested |
+| Database Receipt Generation | ✅ Implemented and Tested |
+| Authentication Identity Infrastructure | ✅ Implemented |
+| Protected Authorization Context | ✅ Implemented and Tested |
+| Initial Row-Level Security | ✅ Implemented |
+| Database Migration Management | 🟡 In Progress |
+| Dynamic Coach-Specific Authorization | 🟡 In Progress |
+| Backend API Development | ⏳ Planned |
+| iOS Application Development | ⏳ Planned |
+| External Authentication Integration | ⏳ Planned |
+| Payment Gateway Integration | ⏳ Planned |
+| Encrypted Backup and Recovery | ⏳ Planned |
+| Production Deployment | ⏳ Planned |
 
----
-
-## Technical Portfolio and Evidence
-
-The following sections document the infrastructure implementation,
-technical procedures, troubleshooting activities and validation results.
-
-| Documentation | Technical Areas | Evidence |
-|---|---|---|
-| [Ubuntu Server Deployment and Hardening](evidence/server-setup/) | Virtualization, Linux, LUKS, SSH, UFW | 04–47 |
-| [Docker Installation](evidence/docker-installation/) | Containerization, APT, GPG, Docker Engine | 48–60 |
-| [Server Maintenance](evidence/server-maintenance/) | Patch management, service and firewall validation | 61–64 |
-| [Docker Networking and Security Testing](evidence/docker-networking/) | DNS, ICMP, TCP, network segmentation and troubleshooting | 65–82 |
-
-Each section contains implementation details and supporting
-technical evidence.
-
-[View All Technical Evidence](evidence/)
-
-[View Project Documentation](docs/)
-
----
-
-## Problem Statement
-
-Managing multiple soccer teams can involve significant
-administrative work, including tracking membership fees,
-outstanding balances, individual expenses and payment histories.
-
-Manual recordkeeping can introduce human error, duplicate
-transactions and financial discrepancies.
-
-Coaches may also experience difficulty maintaining historical
-records, reconciling payments and communicating outstanding
-balances to players.
-
-## Proposed Solution
-
-Develop a centralized mobile application that simplifies financial
-management while incorporating cybersecurity principles,
-automation and data protection.
-
-The application will provide coaches with a consolidated view of
-team finances, individual player balances, transaction histories
-and operational expenses.
+Implementation status reflects development and controlled testing within a laboratory environment. Production readiness and end-to-end application security validation remain future milestones.
 
 ---
 
 ## Technology Stack
 
-### Implemented Infrastructure
+### Infrastructure and Systems Administration
 
-| Technology | Purpose |
+| Technology | Implementation |
 |---|---|
-| Ubuntu Linux | Development workstation |
-| Ubuntu Server | Application infrastructure |
+| Ubuntu Server | Linux server infrastructure |
 | Oracle VirtualBox | Server virtualization |
-| LUKS2 | Disk encryption |
 | OpenSSH | Remote server administration |
-| Ed25519 | SSH public-key authentication |
-| UFW | Host firewall management |
-| Docker Engine | Container runtime |
-| Docker Compose | Multi-container management tooling |
-| Docker Buildx | Container image building |
-| Alpine Linux | Lightweight container testing |
-| BusyBox | Network diagnostics and HTTP testing |
-| GitHub | Version control and documentation |
+| SSH Public Key Authentication | Administrative access control |
+| UFW | Host-based firewall management |
+| Linux CLI | System configuration and administration |
+| Docker | Containerized application infrastructure |
+| Docker Networking | Container communication and segmentation |
 
-### Planned Application Technologies
+### Database Engineering
 
-| Component | Technology | Status |
-|---|---|---|
-| Database | PostgreSQL | Planned |
-| Backend API | To be determined | Pending |
-| Mobile Application | Native iOS | Planned |
-| User Interface | To be determined | Pending |
-| Authentication | To be determined | Pending |
-| Payment Processing | Provider evaluation | Pending |
-| Cloud Storage | Provider evaluation | Pending |
-| Production Hosting | To be determined | Pending |
+| Technology | Implementation |
+|---|---|
+| PostgreSQL 18 | Relational database management |
+| SQL | Database definition and administration |
+| PL/pgSQL | Database functions and business logic |
+| PostgreSQL Schemas | Database object organization |
+| Database Constraints | Data integrity enforcement |
+| Database Triggers | Automated auditing and timestamp management |
+| Database Transactions | Financial consistency and recovery |
+| Row-Level Security | Record-level authorization |
 
-Technology decisions will consider security, compatibility,
-maintainability, scalability and operating costs.
+### Security and Development
+
+| Technology or Concept | Implementation |
+|---|---|
+| Role-Based Access Control | Database privilege management |
+| Identity and Access Management | Authentication identity architecture |
+| Principle of Least Privilege | Restricted access to database resources |
+| Network Segmentation | Infrastructure isolation |
+| Automated Auditing | Database activity monitoring |
+| Git | Version control |
+| GitHub | Repository and documentation management |
+| Markdown | Technical documentation |
+| Mermaid | Architecture visualization |
 
 ---
 
-## Infrastructure Architecture
+## System Architecture
 
-### Current Laboratory Environment
+Mi Equipo follows a planned client-server architecture designed to separate the mobile application, backend services and database infrastructure.
+
+The current development environment consists of a virtualized Ubuntu Server environment, Docker infrastructure and a PostgreSQL relational database.
+
+### Current Infrastructure
 
 ```mermaid
 flowchart TD
-    A[Ubuntu Development Workstation]
-    B[Oracle VirtualBox]
-    C[Ubuntu Server VM]
-    D[OpenSSH and UFW]
-    E[Docker Engine]
-    F[Default Docker Bridge]
-    G[Mi Equipo Application Network]
-    H[Future Application Services]
+    A["Ubuntu Host Workstation"]
+    B["VirtualBox"]
+    C["Ubuntu Server"]
+    D["OpenSSH"]
+    E["UFW Firewall"]
+    F["Docker Engine"]
+    G["Docker Networks"]
+    H["PostgreSQL 18"]
+    I["Application Database"]
+    J["Database Security Controls"]
 
     A --> B
     B --> C
-    A -->|SSH via local port 2222| D
+    A -->|"SSH Administration"| D
     D --> C
     C --> E
-    E --> F
-    E --> G
-    G -. Planned .-> H
+    C --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
 ```
 
-### Server Configuration
-
-| Component | Configuration |
-|---|---|
-| Operating System | Ubuntu Server |
-| Architecture | AMD64 |
-| Virtual CPUs | 2 |
-| Allocated Memory | 4 GB |
-| Virtual Disk Capacity | 40 GB |
-| Virtualization | Oracle VirtualBox |
-| Network Mode | NAT |
-| Disk Encryption | LUKS2 |
-| Remote Administration | SSH |
-| Container Platform | Docker |
-
-### Network Configuration
-
-| Network | Subnet | Purpose |
-|---|---|---|
-| VirtualBox NAT | 10.0.2.0/24 | Server connectivity |
-| Docker Default Bridge | 172.17.0.0/16 | Default container networking |
-| Mi Equipo Network | 172.18.0.0/16 | Future application services |
-
-A separate 172.19.0.0/16 network was temporarily deployed
-for segmentation testing and removed following validation.
-
----
-
-## Planned Application Architecture
+### Intended Application Architecture
 
 ```mermaid
 flowchart TD
-    A[iOS Application]
-    B[HTTPS API]
-    C[Authentication and Authorization]
-    D[Backend Services]
-    E[PostgreSQL Database]
-    F[Payment Provider]
-    G[Encrypted Backup Storage]
-    H[Receipt and Notification Services]
+    A["iOS Application"]
+    B["Backend API"]
+    C["Authentication Provider"]
+    D["Authorization Layer"]
+    E["PostgreSQL Database"]
+    F["Payment Services"]
+    G["Electronic Receipts"]
+    H["Encrypted Backups"]
+    I["Audit Records"]
+
+    A -->|"HTTPS"| B
+    B --> C
+    B --> D
+    D --> E
+    B --> F
+    B --> G
+    E --> H
+    E --> I
+```
+
+The intended architecture keeps database access behind a trusted backend service. The mobile application will communicate with the backend API without requiring direct access to PostgreSQL.
+
+Backend services, external integrations and mobile application components remain under development or planning.
+
+---
+
+## Database Architecture
+
+The relational database was designed to support multiple coaches, teams, players and financial transactions while maintaining referential integrity.
+
+### Core Database Entities
+
+| Table | Responsibility |
+|---|---|
+| `coaches` | Coach account information |
+| `teams` | Soccer team management |
+| `players` | Player information |
+| `team_memberships` | Player and team relationships |
+| `fees` | Financial obligations |
+| `payments` | Received payments |
+| `payment_allocations` | Distribution of payments across fees |
+| `receipts` | Electronic payment documentation |
+| `audit_logs` | Historical database activity |
+| `authentication_identities` | Authentication identity associations |
+
+### Core Entity Relationship Diagram
+
+```mermaid
+erDiagram
+    COACHES ||--o{ TEAMS : manages
+    TEAMS ||--o{ TEAM_MEMBERSHIPS : contains
+    PLAYERS ||--o{ TEAM_MEMBERSHIPS : participates_in
+    TEAM_MEMBERSHIPS ||--o{ FEES : incurs
+    TEAM_MEMBERSHIPS ||--o{ PAYMENTS : receives
+    PAYMENTS ||--o{ PAYMENT_ALLOCATIONS : distributes
+    FEES ||--o{ PAYMENT_ALLOCATIONS : settles
+```
+
+### Database Engineering Highlights
+
+- Relational database modeling.
+- Primary and foreign key relationships.
+- One-to-many and many-to-many relationships.
+- Referential integrity enforcement.
+- Database-level input validation.
+- Controlled financial transaction processing.
+- Automated activity logging.
+- Transaction rollback and recovery.
+- Database function execution restrictions.
+- Initial schema migration management.
+
+[View Database Architecture Documentation](./evidence/database-architecture/)
+
+---
+
+## Cybersecurity and Access Control
+
+Security is incorporated throughout the development lifecycle, beginning with server infrastructure and extending into database architecture, authentication and authorization.
+
+### Infrastructure Security
+
+- SSH public key authentication.
+- Remote administration hardening.
+- Host-based firewall configuration.
+- Linux security patch management.
+- Container network segmentation.
+- Service availability verification.
+- Database network exposure restrictions.
+
+### Database Security
+
+- Role-Based Access Control (RBAC).
+- Principle of least privilege.
+- Database ownership separation.
+- Restricted database object privileges.
+- Function execution permissions.
+- Row-Level Security (RLS).
+- Default-deny row access behavior.
+- Protected authorization contexts.
+- Automated database auditing.
+- Timestamp integrity controls.
+
+### Identity and Access Management
+
+- Authentication identity management.
+- Multiple authentication provider identity support.
+- Duplicate identity prevention.
+- Inactive account validation.
+- Atomic coach registration.
+- Protected coach identification.
+- Unauthorized identity switching prevention.
+- Authorization context cleanup.
+
+### Security Architecture
+
+```mermaid
+flowchart TD
+    A["Authenticated Application Request"]
+    B["Backend Identity Verification"]
+    C["Coach Identity Resolution"]
+    D{"Active Coach Account?"}
+    E["Protected Authorization Context"]
+    F["Row-Level Security Policies"]
+    G{"Authorized Resource?"}
+    H["Permitted Database Operation"]
+    I["Access Denied"]
+    J["Audit Logging for Monitored Changes"]
+
+    A --> B
+    B --> C
+    C --> D
+    D -->|"Yes"| E
+    D -->|"No"| I
+    E --> F
+    F --> G
+    G -->|"Yes"| H
+    G -->|"No"| I
+    H --> J
+```
+
+This diagram represents the intended end-to-end authorization workflow. Backend identity verification and comprehensive coach-specific Row-Level Security enforcement remain development objectives.
+
+### Security Principles
+
+| Principle | Application |
+|---|---|
+| Confidentiality | Restrict access to personal and financial information |
+| Integrity | Enforce constraints and financial validation |
+| Availability | Maintain server infrastructure and plan recovery capabilities |
+| Least Privilege | Limit unnecessary administrative and application permissions |
+| Defense in Depth | Combine infrastructure, database and application security controls |
+| Accountability | Maintain historical records of monitored database changes |
+| Separation of Duties | Separate administrative, ownership and application responsibilities |
+| Default Deny | Restrict access unless an applicable authorization policy permits it |
+
+---
+
+## Financial Management Architecture
+
+The financial architecture separates financial obligations, received payments and payment allocations.
+
+This design supports flexible payment management while maintaining the ability to reconcile financial records.
+
+### Implemented Database Capabilities
+
+- Fee registration.
+- Payment recording.
+- Partial payment allocation.
+- Multiple payment allocation.
+- Outstanding balance calculation.
+- Insufficient balance rejection.
+- Fee overpayment prevention.
+- Negative allocation rejection.
+- Cross-membership allocation rejection.
+- Financial reporting.
+- Payment reconciliation.
+- Electronic receipt generation.
+- Duplicate receipt prevention.
+
+### Payment Processing Workflow
+
+```mermaid
+flowchart TD
+    A["Recorded Payment"]
+    B["Validate Membership"]
+    C["Validate Available Balance"]
+    D["Validate Outstanding Fee"]
+    E{"Valid Allocation?"}
+    F["Record Payment Allocation"]
+    G["Calculate Remaining Balance"]
+    H["Reject Invalid Allocation"]
+    I["Financial Reporting"]
 
     A --> B
     B --> C
     C --> D
     D --> E
-    D --> F
-    D --> H
-    E --> G
+    E -->|"Yes"| F
+    E -->|"No"| H
+    F --> G
+    G --> I
 ```
 
-This diagram represents the proposed application architecture.
-Individual services and integration methods remain subject to
-design review and security assessment.
+The current implementation focuses on database-level financial processing using controlled test records. Live banking transactions and external payment gateway integrations remain planned features.
 
-The mobile application will communicate with backend services
-through an authenticated API. Direct mobile access to the database
-is outside the intended design.
+[View Payment Processing Documentation](./evidence/payment-processing/)
+
+[View Electronic Receipt Documentation](./evidence/electronic-receipts/)
 
 ---
 
-## Security Controls Implemented
+## Technical Documentation and Evidence
 
-The following controls have been configured and validated
-within the development laboratory.
+The following sections contain detailed implementation procedures, configuration evidence, screenshots, verification results and controlled testing documentation.
 
-| Security Control | Implementation | Status |
-|---|---|---|
-| Disk Encryption | LUKS2 encrypted storage | ✅ Implemented |
-| Remote Administration | OpenSSH | ✅ Implemented |
-| SSH Authentication | Ed25519 public keys | ✅ Tested |
-| SSH Password Authentication | Disabled and negative-tested | ✅ Tested |
-| Host Firewall | UFW | ✅ Implemented |
-| Inbound Traffic | Default deny policy | ✅ Configured |
-| SSH Source Restriction | Restricted UFW rule | ✅ Configured |
-| Package Management | Security updates applied | ✅ Completed |
-| Container Networking | Dedicated bridge network | ✅ Implemented |
-| Network Segmentation | Controlled connectivity tests | ✅ Tested |
-| Recovery Points | VirtualBox snapshots | ✅ Created |
+Each directory represents a specific development or infrastructure milestone.
 
-These controls apply to the current laboratory infrastructure.
-Application-level security controls and production security
-requirements will be addressed during future development.
+### 01 — Infrastructure and Systems Administration
 
----
-
-## Network Security Testing
-
-I deployed three temporary containers across two user-defined
-Docker bridge networks to evaluate connectivity and segmentation.
-
-```mermaid
-flowchart TD
-    A[Docker Engine]
-    B[Application Network]
-    C[Isolated Network]
-    D[Test Backend]
-    E[Test Internal Service]
-    F[Isolated Container]
-
-    A --> B
-    A --> C
-    B --> D
-    B --> E
-    C --> F
-    D <-->|HTTP successful| E
-    F -. HTTP timeout .-> E
-```
-
-### Validation Results
-
-| Test | Observed Result | Status |
-|---|---|---|
-| Same-network ICMP | 0% packet loss | ✅ Passed |
-| Same-network DNS | Successful resolution | ✅ Passed |
-| Same-network HTTP | Successful response | ✅ Passed |
-| Isolated gateway connectivity | 0% packet loss | ✅ Passed |
-| Cross-network ICMP | 100% packet loss | ✅ Passed |
-| Cross-network DNS | Unresolved | ✅ Passed |
-| Cross-network TCP 8080 | Connection timeout | ✅ Passed |
-
-The tests demonstrated communication within the application
-network and isolation for the specific cross-network traffic
-evaluated.
-
-![TCP Network Isolation Validation](evidence/docker-networking/80-docker-tcp-network-isolation-validation.png)
-
-[View Complete Network Security Testing](evidence/docker-networking/)
-
----
-
-## Troubleshooting Experience
-
-Throughout infrastructure deployment, I encountered technical
-issues that required investigation, corrective action and
-verification.
-
-### Case Study — HTTP Service Failure
-
-**Problem**
-
-An internal HTTP service failed to start inside a lightweight
-Alpine Linux container.
-
-**Investigation**
-
-- Reviewed container execution errors.
-- Inspected installed BusyBox utilities.
-- Identified the operating system version.
-- Examined listening TCP sockets.
-- Distinguished connection refusal from connection timeout.
-
-**Root Cause**
-
-The container image lacked the required HTTP server executable.
-
-**Corrective Action**
-
-Installed the missing busybox-extras dependency and started
-the HTTP service.
-
-**Verification**
-
-Confirmed that TCP port 8080 entered the LISTEN state,
-validated successful internal HTTP communication and
-repeated network isolation testing.
-
-[View Troubleshooting Evidence](evidence/docker-networking/)
-
----
-
-## Infrastructure Recovery
-
-Virtual machine snapshots were created at significant
-infrastructure milestones to support laboratory recovery.
-
-| Snapshot | Purpose |
+| Documentation | Technical Focus |
 |---|---|
-| 01-Hardened-Ubuntu-Server-Baseline | Encrypted and hardened server baseline |
-| 02-Docker-Infrastructure-Validated | Validated Docker infrastructure and networking |
+| [Server Setup](./evidence/server-setup/) | Virtualization, Ubuntu Server, SSH hardening and firewall configuration |
+| [Docker Installation](./evidence/docker-installation/) | Docker deployment, container management and verification |
+| [Server Maintenance](./evidence/server-maintenance/) | Security updates, patch management and service availability |
+| [Docker Networking](./evidence/docker-networking/) | Network segmentation, container communication and DNS resolution |
 
-![Docker Infrastructure Snapshot](evidence/docker-networking/82-docker-infrastructure-snapshot.png)
+### 02 — Database Deployment and Engineering
 
-Independent backups and recovery testing are planned
-for future database and application deployment.
+| Documentation | Technical Focus |
+|---|---|
+| [PostgreSQL Deployment](./evidence/postgresql-deployment/) | Containerized PostgreSQL deployment and validation |
+| [PostgreSQL Security](./evidence/postgresql-security/) | Database authentication, ownership, privileges and access restrictions |
+| [Database Architecture](./evidence/database-architecture/) | Relational modeling, constraints and entity relationships |
+| [Database Migrations](./evidence/database-migrations/) | Initial schema migration and database change management |
 
----
+### 03 — Financial Processing and Database Automation
 
-## Planned Application Features
+| Documentation | Technical Focus |
+|---|---|
+| [Payment Processing](./evidence/payment-processing/) | Financial validation, payment allocations and transaction recovery |
+| [Database Auditing](./evidence/database-auditing/) | Automated activity logging and database triggers |
+| [Timestamp Automation](./evidence/timestamp-automation/) | Timestamp integrity and automatic modification tracking |
+| [Electronic Receipts](./evidence/electronic-receipts/) | Receipt generation, idempotency and payment validation |
 
-### Team Management
+### 04 — Cybersecurity and Identity Management
 
-- Multiple team management
-- Individual player profiles
-- Player photographs
-- Player positions and dates of birth
-- Seasonal records and historical data
-- Player activation and deactivation
+| Documentation | Technical Focus |
+|---|---|
+| [Row-Level Security](./evidence/row-level-security/) | Default-deny policies and selective record access |
+| [Authentication Management](./evidence/authentication-management/) | Identity management, account validation and atomic registration |
+| [Authorization Security](./evidence/authorization-security/) | Protected authorization contexts and identity manipulation prevention |
 
-### Financial Management
+### 05 — Software Requirements and Planning
 
-- Automated balance calculations
-- Partial payment processing
-- Customizable membership fees
-- Expense tracking
-- Financial reports in PDF and Excel
-- Transaction history and audit trails
-- Refund management
-- Duplicate payment detection
-- Outstanding balance monitoring
+| Documentation | Technical Focus |
+|---|---|
+| [Project Documentation](./docs/) | Software requirements, application planning and technical specifications |
 
-### Payment Integration
-
-- Cash payment registration
-- Bank transfers through SPEI
-- Online payment links
-- Contactless card payments
-- Automated payment reconciliation
-- WhatsApp receipts and reminders
-
-### Security and Data Protection
-
-- User authentication
-- Biometric authentication through Face ID
-- PIN-based access
-- AES-256 encrypted backups
-- Automatic session locking
-- Secure API communication
-- Data integrity validation
-- Backup and recovery procedures
-- Secure credential management
-
-### Additional Features
-
-- Offline functionality
-- Cloud synchronization
-- Customizable notifications
-- Light and dark modes
-- Spanish-language interface
-- Mexican peso (MXN) support
+[Browse All Technical Evidence](./evidence/)
 
 ---
 
-## Cybersecurity Objectives
+## Security and Functional Testing
 
-Security considerations will be incorporated throughout
-the application development lifecycle.
+Controlled testing has been performed throughout development to evaluate financial business rules, database integrity and access control behavior.
 
-### Core Security Principles
+### Financial Integrity Testing
 
-- Confidentiality, Integrity and Availability (CIA Triad)
-- Principle of Least Privilege
-- Defense in Depth
-- Secure Software Development Life Cycle (SSDLC)
-- Encryption at rest and in transit
-- Authentication and authorization
-- Secure credential management
-- Logging and auditing
-- Threat modeling
-- Disaster recovery planning
+| Test Scenario | Expected Behavior |
+|---|---|
+| Valid payment allocation | Accept transaction |
+| Insufficient payment balance | Reject transaction |
+| Negative payment allocation | Reject transaction |
+| Fee overpayment | Reject transaction |
+| Cross-membership allocation | Reject unrelated payment allocation |
+| Partial payment | Accept valid partial allocation |
+| Duplicate receipt request | Prevent duplicate receipt creation |
+| Nonexistent payment reference | Reject receipt generation |
+| Transaction rollback | Remove uncommitted test records |
 
-### Future Security Implementation
+### Access Control and Identity Testing
 
-- Database access restrictions
-- Separation of administrative and application privileges
-- Secure environment configuration
-- API authentication and authorization
-- Input validation
-- SQL injection prevention
-- Dependency vulnerability assessments
-- Sensitive data protection
-- Audit logging
-- Encrypted database backups
-- Backup restoration testing
-- Payment transaction integrity validation
+| Test Scenario | Expected Behavior |
+|---|---|
+| Unauthorized database modification | Deny modification |
+| Default-deny RLS | Restrict unauthorized record access |
+| Duplicate authentication identity | Reject duplicate identity |
+| Inactive coach account | Reject authorization |
+| Unauthorized identity switching | Preserve original authorized identity |
+| Direct authorization context modification | Deny unauthorized modification |
+| Duplicate authorization context | Prevent conflicting authorization |
+| Authorization cleanup | Remove expired transaction context |
+
+### Database Automation Testing
+
+| Test Scenario | Expected Behavior |
+|---|---|
+| Record creation | Generate an audit event |
+| Record modification | Generate an update audit event |
+| Record deletion | Generate a deletion audit event |
+| Meaningful record update | Update modification timestamp |
+| No-change update | Preserve modification timestamp |
+| Manual timestamp manipulation | Prevent unauthorized timestamp changes |
+
+Detailed testing evidence is available within the corresponding technical documentation directories.
 
 ---
 
 ## Development Roadmap
 
-| Phase | Description | Status |
-|---|---|---|
-| 01 | Requirements Gathering | ✅ Completed |
-| 02 | Software Requirements Specification | 📝 Drafted |
-| 03 | System Architecture | 🔄 In Progress |
-| 04 | Virtualized Server Deployment | ✅ Completed |
-| 05 | Server Hardening | ✅ Completed |
-| 06 | Docker Infrastructure | ✅ Completed |
-| 07 | Container Networking and Testing | ✅ Completed |
-| 08 | PostgreSQL Deployment | ⏳ Next |
-| 09 | Database Design and Access Controls | ⬜ Planned |
-| 10 | Backup and Recovery Implementation | ⬜ Planned |
-| 11 | Backend API Development | ⬜ Planned |
-| 12 | UI/UX Design | ⬜ Planned |
-| 13 | iOS Application Development | ⬜ Planned |
-| 14 | Payment Integration | ⬜ Planned |
-| 15 | Application Security Implementation | ⬜ Planned |
-| 16 | Functional and Security Testing | ⬜ Planned |
-| 17 | Production Deployment | ⬜ Planned |
-| 18 | Maintenance and Improvements | ⬜ Planned |
+### Phase 1 — Requirements and Planning
+
+- [x] Identify the application requirements.
+- [x] Define the target users.
+- [x] Document functional requirements.
+- [x] Document non-functional requirements.
+- [x] Establish the GitHub repository.
+- [x] Develop the Software Requirements Specification.
+
+### Phase 2 — Infrastructure Deployment
+
+- [x] Configure virtualized infrastructure.
+- [x] Deploy Ubuntu Server.
+- [x] Configure remote administration.
+- [x] Implement SSH security controls.
+- [x] Configure firewall restrictions.
+- [x] Install Docker.
+- [x] Configure Docker networking.
+- [x] Deploy PostgreSQL.
+
+### Phase 3 — Database Engineering
+
+- [x] Configure database roles and privileges.
+- [x] Design relational database architecture.
+- [x] Implement financial database tables.
+- [x] Develop payment allocation functions.
+- [x] Implement database auditing.
+- [x] Automate timestamp management.
+- [x] Implement electronic receipt generation.
+- [x] Prepare initial schema migration.
+- [ ] Validate database recreation from migration files.
+
+### Phase 4 — Authentication and Authorization
+
+- [x] Implement authentication identity infrastructure.
+- [x] Implement atomic coach registration.
+- [x] Evaluate default-deny Row-Level Security.
+- [x] Enable Row-Level Security across application tables.
+- [x] Implement protected authorization contexts.
+- [x] Test unauthorized identity switching.
+- [x] Test authorization context cleanup.
+- [ ] Implement dynamic coach-specific security policies.
+- [ ] Validate complete cross-coach data isolation.
+- [ ] Validate authorization during database connection reuse.
+- [ ] Complete application database privilege review.
+
+### Phase 5 — Backend Development
+
+- [ ] Develop the backend API.
+- [ ] Implement external authentication verification.
+- [ ] Implement secure session management.
+- [ ] Develop application endpoints.
+- [ ] Implement request validation.
+- [ ] Integrate database authorization controls.
+- [ ] Implement application-level error handling.
+- [ ] Conduct API integration and security testing.
+
+### Phase 6 — iOS Application Development
+
+- [ ] Develop the Spanish-language user interface.
+- [ ] Implement coach registration and login.
+- [ ] Implement team management.
+- [ ] Implement player management.
+- [ ] Develop payment tracking interfaces.
+- [ ] Implement expense management.
+- [ ] Develop financial reporting dashboards.
+- [ ] Implement electronic receipt delivery.
+
+### Phase 7 — External Services and Data Protection
+
+- [ ] Integrate external authentication providers.
+- [ ] Integrate payment processing services.
+- [ ] Implement bank transfer verification.
+- [ ] Implement WhatsApp receipt sharing.
+- [ ] Implement encrypted backup functionality.
+- [ ] Validate backup restoration and disaster recovery.
+
+### Phase 8 — Testing and Deployment
+
+- [ ] Conduct end-to-end application testing.
+- [ ] Perform application security reviews.
+- [ ] Validate production infrastructure.
+- [ ] Implement centralized monitoring.
+- [ ] Conduct performance testing.
+- [ ] Prepare iOS application distribution.
+- [ ] Complete production deployment.
 
 ---
 
 ## Technical Skills Demonstrated
 
-### System Administration
-
-- Ubuntu Server installation and configuration
-- Linux command-line administration
-- Virtual machine management
-- Storage encryption
-- Package and dependency management
-- Patch management
-- Systemd service administration
-- Remote server administration
-
-### Networking
-
-- IPv4 addressing and subnetting
-- NAT and port forwarding
-- Routing table analysis
-- Virtual network interfaces
-- DNS resolution
-- Bridge networking
-- ICMP and TCP connectivity testing
-
-### Cybersecurity
-
-- Server hardening
-- SSH public-key authentication
-- Firewall configuration
-- Network segmentation
-- Security control validation
-- Positive and negative testing
-- Infrastructure recovery planning
-
-### Containerization
-
-- Docker Engine installation
-- Container lifecycle management
-- Docker image management
-- Custom bridge networks
-- Container service discovery
-- Container troubleshooting
-
-### Professional Skills
-
-- Requirements gathering
-- Technical documentation
-- Root cause analysis
-- Structured troubleshooting
-- Change validation
-- Evidence collection
-- Version control
-
----
-
-## Project Documentation
-
-### Infrastructure Documentation
-
-- [Ubuntu Server Deployment and Hardening](evidence/server-setup/)
-- [Docker Installation and Verification](evidence/docker-installation/)
-- [Server Maintenance and Patch Management](evidence/server-maintenance/)
-- [Docker Networking and Security Testing](evidence/docker-networking/)
-
-### Application Documentation
-
-- [Project Documentation Directory](docs/)
-- Software Requirements Specification (Drafted)
-- System Architecture Diagrams (In Progress)
-- Entity Relationship Diagrams (Planned)
-- Database Schema (Planned)
-- API Documentation (Planned)
-- Threat Models (Planned)
-- Application Security Assessment (Planned)
-- Functional Test Cases (Planned)
+| Domain | Practical Experience |
+|---|---|
+| Linux Administration | Ubuntu Server deployment, maintenance and CLI administration |
+| Virtualization | Virtual machine configuration and infrastructure deployment |
+| Networking | TCP/IP, SSH, firewall rules, DNS and network segmentation |
+| Containerization | Docker installation, container lifecycle and networking |
+| Database Administration | PostgreSQL deployment, roles, ownership and privilege management |
+| Database Development | SQL, PL/pgSQL, relational modeling, functions and triggers |
+| Cybersecurity | Access control, least privilege, auditing and security validation |
+| Identity Management | Authentication identities, authorization contexts and account lifecycle |
+| Financial Systems | Payment allocation, transaction integrity and reconciliation |
+| Troubleshooting | Configuration verification, controlled testing and error recovery |
+| Version Control | Git, GitHub and database migration management |
+| Technical Documentation | Markdown, architecture diagrams and implementation evidence |
+| Software Engineering | Requirements analysis, system design and SDLC documentation |
 
 ---
 
 ## Lessons Learned
 
-- Virtualization provides a controlled environment for
-  infrastructure deployment and experimentation.
+This project has provided practical experience connecting multiple areas of information technology within a single application development environment.
 
-- SSH configuration changes should be validated through
-  successful and unsuccessful authentication attempts.
+Key lessons include:
 
-- Security updates should be followed by service and
-  configuration validation.
-
-- Container networking introduces virtual interfaces,
-  routing and service discovery considerations.
-
-- Successful network connectivity does not guarantee
-  application availability.
-
-- Network segmentation requires controlled testing of
-  both permitted and restricted communication paths.
-
-- Root cause analysis helps distinguish application
-  failures from network-related issues.
-
-- Technical documentation supports reproducibility,
-  troubleshooting and future maintenance.
+- Secure infrastructure requires deliberate configuration and continuous verification.
+- Network segmentation helps limit unnecessary communication between services.
+- Database permissions must be evaluated independently from application authentication.
+- Financial operations require validation of both valid and invalid transaction scenarios.
+- Database constraints and transactions are essential for maintaining data consistency.
+- Authentication and authorization serve different security responsibilities.
+- Automated auditing improves visibility into database modifications.
+- Security controls require testing to establish whether they behave as intended.
+- Version-controlled documentation improves reproducibility and troubleshooting.
+- Application security should be incorporated throughout the development lifecycle.
 
 ---
 
-## Privacy and Security
+## Project Limitations
 
-This repository is intended for educational and professional
-portfolio purposes.
+Mi Equipo is an active development project operating within a controlled laboratory environment.
 
-Application demonstrations and financial testing will use
-fictional data.
+The current implementation focuses on infrastructure deployment, database engineering, financial processing logic and database security.
 
-The following information will be excluded from published
-project materials:
+The following capabilities have not yet been deployed into production:
 
-- Real player and customer records
-- Real financial transactions
-- Payment card information
-- Passwords and authentication tokens
-- Private cryptographic keys
-- Database credentials
-- API secrets
-- Production configuration secrets
+- Public-facing backend services.
+- A completed iOS application.
+- Live external payment processing.
+- Production authentication provider integration.
+- Production backup and recovery infrastructure.
+- Complete end-to-end authorization enforcement.
 
-The current infrastructure is a development laboratory.
-Production deployment will require additional security,
-privacy and operational assessments.
+Testing and development are conducted using simulated financial scenarios and controlled test records.
 
 ---
 
@@ -611,34 +633,14 @@ privacy and operational assessments.
 
 **William Salvador**
 
-- Cybersecurity Student — University of Maryland Global Campus
-- CompTIA A+ Certified
-- CompTIA Network+ Certified
-- U.S. Army Veteran
-- Bilingual — English and Spanish
+Cybersecurity Student | U.S. Army Veteran | CompTIA A+ | CompTIA Network+
+
+Currently pursuing a bachelor's degree in Cybersecurity at University of Maryland Global Campus (UMGC).
+
+My professional interests include cybersecurity, infrastructure security, Linux system administration, networking, cloud computing and secure application development.
 
 [GitHub Profile](https://github.com/willjosue89)
 
-### Related Projects
-
-[Custom PC Build & Linux Workstation](https://github.com/willjosue89/Custom-PC-Build-Linux-workstation)
-
-The custom-built Linux workstation serves as the development
-and virtualization environment for Mi Equipo.
-
 ---
 
-## Next Milestone
-
-### PostgreSQL Database Infrastructure
-
-The next development phase will focus on:
-
-- PostgreSQL container deployment
-- Persistent database storage
-- Database user and role management
-- Network access restrictions
-- Secure credential configuration
-- Database connectivity validation
-- Backup and restoration testing
-- Relational database design
+*Mi Equipo is an independently developed project documenting the practical application of information technology, cybersecurity and software engineering throughout the Software Development Life Cycle.*
