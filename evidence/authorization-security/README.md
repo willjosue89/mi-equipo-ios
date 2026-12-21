@@ -158,6 +158,250 @@ The cleanup mechanism provides a foundation for maintaining the integrity of aut
 ![Automatic Coach Context Cleanup Trigger](./219_automatic_coach_context_cleanup_trigger.png)
 
 ---
+## 7. Transaction-Based Coach Authorization Testing
+
+A controlled transaction was used to evaluate the establishment and retrieval of a coach authorization context.
+
+The objective was to determine whether the database could maintain the authorized coach identity throughout the transaction.
+
+Transaction-based authorization provides a foundation for limiting the lifetime of authorization information and reducing the risk of unintended identity persistence.
+
+### Transaction Authorization Context Verification
+
+![Coach Transaction Authorization Context](./220_coach_transaction_authorization_context_verified.png)
+
+---
+
+## 8. Unauthorized Coach Identity Switching Prevention
+
+A negative security test was conducted to evaluate whether an existing authorization context could be replaced with a different coach identity without appropriate authorization.
+
+Unauthorized identity switching represents a potential horizontal privilege escalation vulnerability in multi-tenant applications.
+
+Preventing this behavior is essential for protecting information belonging to other coaches.
+
+### Unauthorized Identity Switch Rejection
+
+![Unauthorized Coach Identity Switch Denied](./221_unauthorized_coach_identity_switch_denied.png)
+
+---
+
+## 9. Authorization Context Integrity Verification
+
+Following the unauthorized identity switching attempt, the active authorization context was reviewed to evaluate whether the original coach identity remained intact.
+
+This verification helps establish whether rejected authorization operations preserve the integrity of existing authorization information.
+
+### Authorization Context Integrity
+
+![Coach Authorization Context Integrity](./222_coach_authorization_context_integrity_verified.png)
+
+---
+
+## 10. Direct Authorization Context Modification Prevention
+
+A controlled security test was conducted to evaluate whether the restricted application role could directly modify protected authorization information.
+
+Direct modification of authorization records could allow application-level restrictions to be bypassed and introduce unauthorized access to protected resources.
+
+The testing process evaluated database-level enforcement of authorization context restrictions.
+
+### Direct Modification Rejection
+
+![Direct Authorization Context Modification Denied](./223_direct_authorization_context_modification_denied.png)
+
+---
+
+## 11. Duplicate Authorization Prevention
+
+The authorization infrastructure was evaluated against attempts to establish duplicate coach authorization contexts.
+
+Preventing conflicting authorization information helps maintain consistent identity resolution and predictable access control decisions.
+
+### Duplicate Authorization Testing
+
+![Duplicate Coach Authorization Prevention](./224_duplicate_coach_authorization_prevention.png)
+
+---
+
+## 12. Inactive Coach Authorization Rejection
+
+A controlled test was conducted to evaluate authorization requests associated with inactive coach accounts.
+
+Account deactivation must be considered during authorization to prevent inactive users from establishing new authorized contexts.
+
+This control supports account lifecycle management and access revocation.
+
+### Inactive Coach Authorization Testing
+
+![Inactive Coach Authorization Rejected](./225_inactive_coach_authorization_rejected.png)
+
+---
+
+## 13. Automatic Authorization Context Cleanup Verification
+
+The authorization context cleanup mechanism was evaluated following controlled authorization testing.
+
+The objective was to determine whether authorization information was removed when its intended transaction lifecycle ended.
+
+Proper context cleanup is particularly important when database connections may be reused across multiple application requests.
+
+### Authorization Context Cleanup Verification
+
+![Coach Authorization Context Cleanup](./226_coach_authorization_context_cleanup_verified.png)
+
+---
+
+## Authorization Security Testing Matrix
+
+| Security Test | Expected Behavior | Evidence |
+|---|---|---|
+| Transaction authorization | Establish the authorized coach context | 220 |
+| Unauthorized identity switching | Reject identity substitution | 221 |
+| Authorization context integrity | Preserve the original authorized identity | 222 |
+| Direct context modification | Deny unauthorized modification | 223 |
+| Duplicate authorization | Prevent conflicting authorization contexts | 224 |
+| Inactive coach authorization | Reject inactive accounts | 225 |
+| Automatic context cleanup | Remove expired transaction context | 226 |
+
+---
+## 7. Transaction-Based Coach Authorization Testing
+
+A controlled transaction was used to evaluate the establishment and retrieval of a coach authorization context.
+
+The objective was to determine whether the database could maintain the authorized coach identity throughout the transaction.
+
+Transaction-based authorization provides a foundation for limiting the lifetime of authorization information and reducing the risk of unintended identity persistence.
+
+### Transaction Authorization Context Verification
+
+![Coach Transaction Authorization Context](./220_coach_transaction_authorization_context_verified.png)
+
+---
+
+## 8. Unauthorized Coach Identity Switching Prevention
+
+A negative security test was conducted to evaluate whether an existing authorization context could be replaced with a different coach identity without appropriate authorization.
+
+Unauthorized identity switching represents a potential horizontal privilege escalation vulnerability in multi-tenant applications.
+
+Preventing this behavior is essential for protecting information belonging to other coaches.
+
+### Unauthorized Identity Switch Rejection
+
+![Unauthorized Coach Identity Switch Denied](./221_unauthorized_coach_identity_switch_denied.png)
+
+---
+
+## 9. Authorization Context Integrity Verification
+
+Following the unauthorized identity switching attempt, the active authorization context was reviewed to evaluate whether the original coach identity remained intact.
+
+This verification helps establish whether rejected authorization operations preserve the integrity of existing authorization information.
+
+### Authorization Context Integrity
+
+![Coach Authorization Context Integrity](./222_coach_authorization_context_integrity_verified.png)
+
+---
+
+## 10. Direct Authorization Context Modification Prevention
+
+A controlled security test was conducted to evaluate whether the restricted application role could directly modify protected authorization information.
+
+Direct modification of authorization records could allow application-level restrictions to be bypassed and introduce unauthorized access to protected resources.
+
+The testing process evaluated database-level enforcement of authorization context restrictions.
+
+### Direct Modification Rejection
+
+![Direct Authorization Context Modification Denied](./223_direct_authorization_context_modification_denied.png)
+
+---
+
+## 11. Duplicate Authorization Prevention
+
+The authorization infrastructure was evaluated against attempts to establish duplicate coach authorization contexts.
+
+Preventing conflicting authorization information helps maintain consistent identity resolution and predictable access control decisions.
+
+### Duplicate Authorization Testing
+
+![Duplicate Coach Authorization Prevention](./224_duplicate_coach_authorization_prevention.png)
+
+---
+
+## 12. Inactive Coach Authorization Rejection
+
+A controlled test was conducted to evaluate authorization requests associated with inactive coach accounts.
+
+Account deactivation must be considered during authorization to prevent inactive users from establishing new authorized contexts.
+
+This control supports account lifecycle management and access revocation.
+
+### Inactive Coach Authorization Testing
+
+![Inactive Coach Authorization Rejected](./225_inactive_coach_authorization_rejected.png)
+
+---
+
+## 13. Automatic Authorization Context Cleanup Verification
+
+The authorization context cleanup mechanism was evaluated following controlled authorization testing.
+
+The objective was to determine whether authorization information was removed when its intended transaction lifecycle ended.
+
+Proper context cleanup is particularly important when database connections may be reused across multiple application requests.
+
+### Authorization Context Cleanup Verification
+
+![Coach Authorization Context Cleanup](./226_coach_authorization_context_cleanup_verified.png)
+
+---
+
+## Authorization Security Testing Matrix
+
+| Security Test | Expected Behavior | Evidence |
+|---|---|---|
+| Transaction authorization | Establish the authorized coach context | 220 |
+| Unauthorized identity switching | Reject identity substitution | 221 |
+| Authorization context integrity | Preserve the original authorized identity | 222 |
+| Direct context modification | Deny unauthorized modification | 223 |
+| Duplicate authorization | Prevent conflicting authorization contexts | 224 |
+| Inactive coach authorization | Reject inactive accounts | 225 |
+| Automatic context cleanup | Remove expired transaction context | 226 |
+
+---
+
+## Security Threats Addressed
+
+| Security Threat | Implemented or Evaluated Control |
+|---|---|
+| Horizontal privilege escalation | Protected coach identity context |
+| Identity impersonation | Restricted identity assignment |
+| Authorization data manipulation | Direct modification restrictions |
+| Conflicting authorization identities | Duplicate authorization prevention |
+| Unauthorized inactive account access | Account status validation |
+| Stale authorization information | Automatic context cleanup |
+| Cross-request identity leakage | Transaction-scoped authorization |
+| Excessive database privileges | Restricted function execution |
+
+---
+
+## Security Threats Addressed
+
+| Security Threat | Implemented or Evaluated Control |
+|---|---|
+| Horizontal privilege escalation | Protected coach identity context |
+| Identity impersonation | Restricted identity assignment |
+| Authorization data manipulation | Direct modification restrictions |
+| Conflicting authorization identities | Duplicate authorization prevention |
+| Unauthorized inactive account access | Account status validation |
+| Stale authorization information | Automatic context cleanup |
+| Cross-request identity leakage | Transaction-scoped authorization |
+| Excessive database privileges | Restricted function execution |
+
+---
 
 ## Authorization Infrastructure Validation Matrix
 
