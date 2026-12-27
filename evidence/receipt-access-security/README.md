@@ -1,0 +1,1 @@
+# Receipt Access Security
