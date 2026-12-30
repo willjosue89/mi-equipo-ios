@@ -18,9 +18,9 @@ I am developing this project to address a real-world financial management proble
 
 This repository documents the Software Development Life Cycle (SDLC), beginning with requirements gathering and infrastructure deployment and progressing through database engineering, security implementation, application development, testing and deployment.
 
-> **Current development phase:** Database security milestone completed in the laboratory environment; preparing for backend API development and integration.
+> **Current development phase:** Database-wide security validation and default privilege hardening completed in the laboratory environment; preparing for backend API development and integration.
 
-> **Documentation milestone:** 340 technical evidence screenshots documenting infrastructure deployment, database engineering, cybersecurity implementation and controlled testing.
+> **Documentation milestone:** 362 technical evidence screenshots documenting infrastructure deployment, database engineering, cybersecurity implementation and controlled testing.
 
 ---
 
@@ -89,6 +89,8 @@ This repository documents the Software Development Life Cycle (SDLC), beginning 
 | Receipt Access Security | ✅ Implemented and Tested |
 | Financial Dashboard Security | ✅ Implemented and Tested |
 | Financial Security Audit | ✅ Completed |
+| Database-Wide Security Validation | ✅ Completed |
+| Default Privilege Hardening | ✅ Implemented and Tested |
 | Backend API Development | ⏳ Planned |
 | iOS Application Development | ⏳ Planned |
 | External Authentication Integration | ⏳ Planned |
@@ -224,7 +226,8 @@ The relational database was designed to support multiple coaches, teams, players
 | `payment_allocations` | Distribution of payments across fees |
 | `receipts` | Electronic payment documentation |
 | `audit_logs` | Historical database activity |
-| `authentication_identities` | Authentication identity associations |
+| `auth_identities` | Authentication identity associations |
+| `coach_context` | Protected transaction-scoped authorization context |
 
 ### Core Entity Relationship Diagram
 
@@ -291,7 +294,21 @@ Security is incorporated throughout the development lifecycle, beginning with se
 - Financial function execution privilege auditing.
 - Financial table privilege auditing.
 - Post-security financial reconciliation and integrity validation.
-- 
+- Transaction-scoped authorization isolation and reassignment prevention.
+- Restricted SECURITY DEFINER function search paths.
+- Schema privilege isolation and database role privilege review.
+- Default privilege hardening for future tables, sequences and functions.
+
+### Database Security Validation Baseline
+
+- All 11 application tables have RLS enabled, with 16 configured policies.
+- Three internal tables have no RLS policies; no DELETE policies are configured.
+- FORCE ROW LEVEL SECURITY is not enabled; table owners retain normal RLS bypass behavior.
+- Direct financial writes are restricted, with explicitly granted column-level fee insertion subject to RLS.
+- Unnecessary automatic application grants on future tables and sequences were removed, and default PUBLIC function execution was revoked for objects created by the application owner.
+- Controlled tests verified cross-coach isolation and the hardened default privilege configuration.
+
+[View Database Security Validation](./evidence/database-security-validation/)
 ### Identity and Access Management
 
 - Authentication identity management.
@@ -467,7 +484,13 @@ Each directory represents a specific development or infrastructure milestone.
 | [Financial Dashboard Security](./evidence/financial-dashboard-security/) | Coach-specific financial reporting isolation |
 | [Financial Security Audit](./evidence/financial-security-audit/) | Final RLS audit, privilege review and financial reconciliation |
 
-### 07 — Software Requirements and Planning
+### 07 — Database Security Validation
+
+| Documentation | Technical Focus |
+|---|---|
+| [Database Security Validation](./evidence/database-security-validation/) | Database-wide role and privilege review, transaction authorization, cross-coach isolation, default privilege hardening and final RLS inventory |
+
+### 08 — Software Requirements and Planning
 
 | Documentation | Technical Focus |
 |---|---|
@@ -543,6 +566,23 @@ Controlled testing has been performed throughout development to evaluate financi
 | Post-security financial reconciliation | Preserve financial consistency |
 | Final financial integrity audit | Preserve financial data integrity |
 
+### Database-Wide Security Validation
+
+| Test Scenario | Observed Result |
+|---|---|
+| Application role administrative privileges | Restricted |
+| Authorization context across transactions | Isolated |
+| Context reassignment within a transaction | Denied |
+| Direct application context assignment | Denied |
+| Protected record access without context | No visible records |
+| Cross-coach resource access | Restricted |
+| Authorized fee insertion | Accepted; test rolled back |
+| Cross-coach or missing-context fee insertion | Denied |
+| Future table and sequence application privileges | Unnecessary automatic grants removed |
+| Future function PUBLIC execution | Revoked by default |
+| Temporary privilege test objects | Removed through rollback |
+| Final RLS inventory | 11 enabled tables; 16 policies |
+
 ### Database Automation Testing
 
 | Test Scenario | Expected Behavior |
@@ -617,11 +657,16 @@ Detailed testing evidence is available within the corresponding technical docume
 - [x] Conduct post-security financial reconciliation.
 - [x] Complete the financial database security audit.
 - [ ] Validate authorization during database connection reuse.
-- [ ] Complete application-wide database privilege review.
+- [x] Complete application-wide database privilege review in the laboratory.
+- [x] Validate transaction-scoped authorization isolation.
+- [x] Validate schema privilege isolation and restricted function search paths.
+- [x] Harden and test default privileges for future database objects.
+- [x] Complete final database RLS policy inventory.
 - [ ] Validate end-to-end application authorization.
 
 ### Phase 5 — Backend Development
 
+- [ ] Define backend API architecture and database connection roles.
 - [ ] Develop the backend API.
 - [ ] Implement external authentication verification.
 - [ ] Implement secure session management.
