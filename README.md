@@ -299,6 +299,176 @@ Security is incorporated throughout the development lifecycle, beginning with se
 - Schema privilege isolation and database role privilege review.
 - Default privilege hardening for future tables, sequences and functions.
 
+## Backend Infrastructure and Security
+
+Following the implementation and validation of the PostgreSQL database security architecture, I began developing the backend infrastructure responsible for supporting communication between the Mi Equipo iOS application and its database.
+
+The backend was developed using Python and FastAPI, deployed within Docker and integrated with PostgreSQL through a restricted database authentication architecture.
+
+This development phase focused on container security, database authentication, transaction-scoped authorization, identity protection and least privilege enforcement.
+
+### Backend Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Ubuntu Server | Backend infrastructure hosting |
+| VMware | Server virtualization |
+| Docker | Application containerization |
+| Python | Backend application development |
+| FastAPI | REST API framework |
+| Uvicorn | ASGI application server |
+| PostgreSQL 18 | Relational database management |
+| SCRAM-SHA-256 | Database authentication |
+| Row-Level Security | Coach-specific data isolation |
+| Role-Based Access Control | Database privilege management |
+
+### Backend Architecture
+
+The backend architecture separates application processing, database authentication, trusted identity management and restricted business operations.
+
+The following diagram illustrates the intended application architecture, including components that remain under development.
+
+```mermaid
+flowchart TD
+    A[Mi Equipo iOS Application] --> B[FastAPI Backend]
+    B --> C[Identity Verification]
+    C --> D[PostgreSQL Backend Login]
+    D --> E[Trusted Backend Role]
+    E --> F[Coach Authorization Context]
+    F --> G[Restricted Application Role]
+    G --> H[Row-Level Security]
+    H --> I[(PostgreSQL Database)]
+```
+
+The containerized backend and database authorization components have been validated within the development environment. External identity verification and iOS application integration remain under development.
+
+### Backend Deployment
+
+I built and deployed a containerized FastAPI backend within the existing Ubuntu Server infrastructure.
+
+The deployment included restricted API port publication, non-root container execution, application health verification and internal PostgreSQL network connectivity testing.
+
+- Docker image creation and versioning.
+- FastAPI container deployment.
+- HTTP endpoint availability verification.
+- Non-root execution under UID 999.
+- Internal Docker DNS resolution.
+- PostgreSQL TCP connectivity validation.
+
+[View Backend Deployment Documentation and Evidence](./evidence/backend-deployment/)
+
+### Backend Database Authentication
+
+I implemented a dedicated PostgreSQL backend login role with restricted privileges and controlled operational role membership.
+
+The authentication architecture separates database connection establishment from application authorization.
+
+- SCRAM-SHA-256 database authentication.
+- Dedicated backend login role.
+- Restricted connection privileges.
+- Disabled automatic privilege inheritance.
+- Unauthorized connection prevention.
+- Controlled database role membership.
+
+[View Backend Database Authentication Documentation and Evidence](./evidence/backend-database-authentication/)
+
+### Backend Authorization Security
+
+I implemented and validated transaction-scoped database authorization to support independent coach accounts within a shared database environment.
+
+- Controlled database role switching.
+- Database ownership escalation prevention.
+- Superuser privilege escalation prevention.
+- Cross-coach data isolation.
+- Authorization context isolation.
+- Role restoration following transaction rollback.
+
+[View Backend Authorization Security Documentation and Evidence](./evidence/backend-authorization-security/)
+
+### Backend Identity Security
+
+I evaluated the security controls responsible for protecting authentication identities, authorization contexts and internal audit records.
+
+- Restricted authentication identity access.
+- Protected authorization context records.
+- Internal audit log protection.
+- Controlled identity resolution.
+- Authorization context reassignment prevention.
+- Invalid and nonexistent account rejection.
+- Inactive account authorization prevention.
+
+[View Backend Identity Security Documentation and Evidence](./evidence/backend-identity-security/)
+
+### Backend Privilege Audit
+
+I performed a comprehensive database privilege assessment to verify that the trusted backend role operated within its designated authorization responsibilities.
+
+| Security Assessment | Result |
+|---|---|
+| Application Tables Audited | 11 |
+| Database Sequences Audited | 10 |
+| Database Functions Audited | 9 |
+| Authorized Backend Functions | 2 |
+| Restricted Backend Functions | 7 |
+| Direct Backend CRUD Privileges | Restricted |
+| Direct Column-Level Access | Restricted |
+| Schema Object Creation | Restricted |
+| Direct Sequence Access | Restricted |
+| Superuser Privileges | Disabled |
+| RLS Bypass Privileges | Disabled |
+
+The assessment established a documented security baseline for future backend development and privilege management.
+
+[View Backend Privilege Audit Documentation and Evidence](./evidence/backend-privilege-audit/)
+
+### Backend Security Milestones
+
+| Milestone | Status |
+|---|---|
+| FastAPI Backend Deployment | ✅ Complete |
+| Docker Container Security Validation | ✅ Complete |
+| API Health Validation | ✅ Complete |
+| PostgreSQL Network Connectivity | ✅ Complete |
+| Database Authentication | ✅ Complete |
+| Restricted Backend Login Configuration | ✅ Complete |
+| Transaction-Scoped Authorization | ✅ Complete |
+| Privilege Escalation Prevention Testing | ✅ Complete |
+| Cross-Coach Data Isolation Testing | ✅ Complete |
+| Identity Protection Validation | ✅ Complete |
+| Backend Privilege Auditing | ✅ Complete |
+| Secure Credential Management | Planned |
+| Database Connection Pooling | Planned |
+| Reusable Transaction Management | Planned |
+| Google Identity Token Verification | Planned |
+| Protected API Endpoints | Planned |
+| End-to-End API Security Testing | Planned |
+| iOS Application Integration | Planned |
+
+### Technical Skills Demonstrated
+
+- Linux server administration.
+- Docker container deployment and hardening.
+- Python backend development.
+- REST API infrastructure.
+- Database authentication and authorization.
+- PostgreSQL privilege auditing.
+- Role-Based Access Control.
+- Multi-tenant data isolation.
+- Identity and access management.
+- Transaction lifecycle management.
+- Network connectivity troubleshooting.
+- Least privilege enforcement.
+- Defense-in-depth architecture.
+- Positive and negative security testing.
+- Technical documentation.
+
+### Current Development Status
+
+Mi Equipo has a functioning containerized backend environment and a validated PostgreSQL authorization architecture.
+
+The completed infrastructure supports authenticated database connectivity, restricted operational roles, transaction-scoped authorization and coach-specific database access.
+
+The next development phase will focus on secure credential management, reusable database connections, external identity verification and protected API endpoints before integrating the iOS application.
 ### Database Security Validation Baseline
 
 - All 11 application tables have RLS enabled, with 16 configured policies.
